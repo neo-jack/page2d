@@ -17,6 +17,7 @@
 - 文档卡片通过 `kind: "skill"` 标识，与分类独立；NavGrid 据此在标题右侧显示 SKILL 徽标，左侧固定绿点；整卡进入图文介绍，不展示额外入口文字，并跳过服务在线检测。
 
 - `subPages` 配置底部子入口，path 用作稳定键，不在界面显示。竞品工作台仅收录后台 `/Ai/admin/` 和模型监控 `/Ai/observability/`，不展示队列监控。
+- AI 员工与数据中心卡片指向 `${import.meta.env.BASE_URL}fulang-lab.html`，与广告工作台一样是独立 HTML。保留模拟数据说明，不配置真实平台或私有仓库链接。
 - `kind: "demo"` 是随站点发布的静态演示，使用 `import.meta.env.BASE_URL`，不指向外部开发服务器。广告工作台不接真实商家后台，不配置虚构的源码链接。其他项目统一通过 `getNavUrl` 解析到线上 HTTPS 站点，状态探测与导航共用地址。
 
 - AI 向导卡片的「前端监控」指向 `/3D/monitor/`，本地预览使用已确认的线上 HTTPS 管理台地址。
