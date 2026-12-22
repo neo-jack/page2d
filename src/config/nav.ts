@@ -111,7 +111,7 @@ export const navItems: NavItem[] = [
   {
     id: 14,
     name: "工作流图谱",
-    nameEn: "AI Workflow Atlas",
+    nameEn: "Workflow Atlas",
     kind: "demo",
     icons: [],
     prodUrl: "/workflow",

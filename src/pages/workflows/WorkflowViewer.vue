@@ -132,7 +132,7 @@ function key(e: KeyboardEvent) {
   }
 }
 onMounted(() => {
-  document.title = text('工作流图谱', 'AI Workflow Atlas') + ' · LBQ'
+  document.title = text('工作流图谱', 'Workflow Atlas') + ' · LBQ'
   window.addEventListener('keydown', key)
   window.addEventListener('pagehide', lock)
   void load()
@@ -155,7 +155,7 @@ onBeforeUnmount(() => {
       <a class="home" href="/" :title="text('返回主页', 'Home')"
         ><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg
       ></a>
-      <h1>{{ text('工作流图谱', 'AI Workflow Atlas') }}</h1>
+      <h1>{{ text('工作流图谱', 'Workflow Atlas') }}</h1>
       <span class="version">{{ full ? text('全量版', 'Full') : text('演示版', 'Preview') }}</span>
       <div class="actions">
         <button class="primary" :disabled="!pdf" @click="full ? lock() : dialog?.showModal()">
