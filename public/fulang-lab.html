@@ -291,15 +291,75 @@ small,
   width: 24px;
   height: 24px;
 }
-.rail small {
-  text-align: center;
-  font-size: 11px;
+.modelHead.settingsHead {
+  padding-bottom: 16px;
 }
-.rail hr {
-  border: 0;
+.settingsBody {
+  max-width: 1080px;
+  margin: 0 auto;
+  gap: 26px;
+}
+.settingsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.settingsGrid .item {
+  padding: 17px 18px;
+  border-radius: 12px;
+  background: #fffefa;
+  font-size: 15px;
+}
+.settingsGrid .item:hover {
+  background: #fffaf3;
+  border-color: #d7b396;
+}
+.settingsGrid .item > svg {
+  color: var(--muted);
+  width: 16px;
+}
+.settingIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--tint);
+  color: var(--accent);
+}
+.settingIcon svg {
+  width: 21px;
+  height: 21px;
+}
+.settingsLocal {
   border-top: 1px solid var(--line);
-  width: 100%;
+  padding-top: 18px;
 }
+@media (max-width: 760px) {
+  .modelHead.settingsHead .row .tag {
+    display: inline-flex;
+  }
+  .settingsBody {
+    gap: 18px;
+  }
+  .settingsGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .settingsGrid .item {
+    padding: 11px;
+    gap: 9px;
+    font-size: 14px;
+  }
+  .settingIcon {
+    width: 34px;
+    height: 34px;
+  }
+}
+
 main {
   background: var(--paper);
   min-width: 0;
@@ -1011,9 +1071,6 @@ blockquote {
   .foot button {
     font-size: 13px;
   }
-  .rail hr {
-    margin: 0;
-  }
   .panel .top {
     padding: 13px;
   }
@@ -1428,6 +1485,8 @@ const $ = (s) => document.querySelector(s),
   fmt = (n) => n.toLocaleString('en-US'),
   clone = (v) => JSON.parse(JSON.stringify(v));
 const icons = {
+  next: 'M9 6l6 6-6 6',
+  book: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14',
   home: 'M4 8l8-5 8 5-8 5z M4 12l8 5 8-5 M4 16l8 5 8-5',
   people:
     'M15 21v-2a5 5 0 00-5-5H7a5 5 0 00-5 5v2 M12 7a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0 M16 4a3.5 3.5 0 010 7 M17 14a5 5 0 015 5v2',
@@ -1537,50 +1596,47 @@ document.onkeydown = (e) => {
   }
 };
 function rail() {
-  const nav = [
-    ['people', '员工', 'board()'],
-    ['flow', '工作流', 'edit()'],
-    ['history', '交付记录', 'historyList()'],
-    ['home', '业务模型', 'model(0)'],
-    ['data', '数据表', 'model(1)'],
-    ['shield', '知识库', 'model(3)'],
-  ];
+  const isBoard = view === 'board';
+  const entry = (ic, name, action, active) =>
+    btn(icon(ic) + name, action, active ? 'active' : '', active ? 'aria-current="page"' : '');
   $('.rail').innerHTML =
     `<div class="mark">${icon('home')}</div>` +
-    nav
-      .map(([ic, n, fn], i) =>
-        btn(
-          icon(ic) + n,
-          fn,
-          (view === 'board' ? 0 : modelPage === 1 ? 4 : modelPage === 3 ? 5 : 3) === i ? 'active' : '',
-        ),
-      )
-      .join('') +
-    `<div class="grow"></div><small>模拟数据</small><hr>${btn(icon('settings') + '设置', 'settings()')}`;
+    entry('people', '员工', 'board()', isBoard) +
+    entry('settings', '设置', 'settings()', !isBoard);
 }
 function settings() {
-  panel = 'settings';
-  show(
-    '企业设置',
-    `<div class="scroll pad stack"><h2>企业业务模型</h2>${[
-      ['home', '业务模型', '查看业务对象、关联关系和工作规则'],
-      ['data', '数据库与字段映射', '关联数据表、设置主键和字段含义'],
-      ['link', '术语与审批', '维护企业术语、提交并审批定义'],
-      ['shield', '企业知识库', '管理员工工作时引用的知识'],
-      ['people', '房间授权', '按数据表配置可读取的房间'],
-      ['flow', '模型验证', '检查当前工作流的字段与访问权限'],
-    ]
-      .map(([ic, n, t], i) =>
+  view = 'settings';
+  panel = '';
+  connect = -1;
+  overlay.replaceChildren();
+  rail();
+  const section = (title, entries) =>
+    `<section><h2>${title}</h2><div class="settingsGrid">${entries
+      .map(([ic, name, detail, action]) =>
         btn(
-          `${icon(ic)}<div class="grow"><strong>${n}</strong><small>${t}</small></div>›`,
-          `model(${i})`,
+          `<span class="settingIcon">${icon(ic)}</span><span class="grow"><strong>${name}</strong><small>${detail}</small></span>${icon('next')}`,
+          action,
           'item line',
+          `aria-label="${name}"`,
         ),
       )
-      .join(
-        '',
-      )}<h3>本地演示</h3><small>员工、业务规则与数据均为模拟内容。设置仅保存在当前浏览器，不连接真实数据库。</small>${btn('恢复示例数据', 'resetDemo()', 'line danger')}</div>`,
-  );
+      .join('')}</div></section>`;
+  main.innerHTML = `<header class="modelHead settingsHead"><div class="row between"><h1>企业设置</h1>${tag('模拟数据')}</div></header>
+    <div class="modelBody scroll"><div class="settingsBody stack">
+      ${section('工作与交付', [
+        ['flow', '工作流', '套用模板、分配员工并设置检查点', 'edit()'],
+        ['history', '交付记录', '查看任务进度、验收或导出交付物', 'historyList()'],
+      ])}
+      ${section('业务与数据', [
+        ['home', '业务模型', '查看业务对象、关联关系和负责员工', 'model(0)'],
+        ['data', '数据表', '配置数据库、主键和字段映射', 'model(1)'],
+        ['book', '知识库', '管理员工执行任务时引用的知识', 'model(3)'],
+        ['link', '术语与审批', '维护企业术语并审批提交的定义', 'model(2)'],
+        ['people', '房间授权', '按数据表配置各房间的读取权限', 'model(4)'],
+        ['shield', '模型验证', '检查工作流所需的字段与访问权限', 'model(5)'],
+      ])}
+      <div class="row between wrap settingsLocal"><div><h3>本地演示</h3><small>设置仅保存在当前浏览器，不连接真实数据库。</small></div>${btn('恢复示例数据', 'resetDemo()', 'line danger')}</div>
+    </div></div>`;
 }
 function openBI(i) {
   const route = ['research', 'products', 'reviews', 'causes', 'forecast', 'report'][i];
@@ -1601,7 +1657,7 @@ function board() {
   overlay.replaceChildren();
   panel = '';
   rail();
-  main.innerHTML = `<header class="top"><div><h1>AI 员工看板</h1><small id="summary"></small></div><div class="tools">${btn(icon('people') + '在职员工 ' + people.length, 'clearFilters()', 'line')}${btn('人才库', 'talent()')}${btn(icon('hire') + '招聘', 'hire()')}${btn(icon('link') + '连接交接', 'connectMode()', 'line')}${btn(icon('flow') + '装配工作流', 'edit()', 'line')}${btn(state.active ? '查看进度' : '运行工作流', 'startFlow()', 'primary', 'id="launch"')}</div></header><div class="workspace"><aside class="team"><div class="filters stack"><div class="row between"><h2>${icon('people')} 我的团队</h2><small>${people.length}</small></div><button class="watch" onclick="historyList()">${icon('shield')}<div class="grow"><b>守望</b><small id="watch"></small></div><b id="needs"></b></button><input aria-label="搜索员工" placeholder="搜索员工…" value="${esc(query)}" oninput="query=this.value;paint()"><select aria-label="筛选房间" onchange="group=+this.value;paint()"><option value="-1">所有房间</option>${opts(rooms, group)}</select><div id="filters"></div></div><div class="scroll list"></div></aside><div class="floor"><div class="world"></div><div class="zoom">${btn('+', 'scaleBy(1.18)', '', 'aria-label="放大"')}${btn('−', 'scaleBy(1/1.18)', '', 'aria-label="缩小"')}${btn('⤢', 'scaleBy(0)', '', 'aria-label="适应窗口"')}</div><div id="hint"></div></div></div>`;
+  main.innerHTML = `<header class="top"><div><div class="row"><h1>AI 员工看板</h1>${tag('模拟数据')}</div><small id="summary"></small></div><div class="tools">${btn(icon('people') + '在职员工 ' + people.length, 'clearFilters()', 'line')}${btn('人才库', 'talent()')}${btn(icon('hire') + '招聘', 'hire()')}${btn(icon('link') + '连接交接', 'connectMode()', 'line')}${btn(icon('flow') + '装配工作流', 'edit()', 'line')}${btn(state.active ? '查看进度' : '运行工作流', 'startFlow()', 'primary', 'id="launch"')}</div></header><div class="workspace"><aside class="team"><div class="filters stack"><div class="row between"><h2>${icon('people')} 我的团队</h2><small>${people.length}</small></div><button class="watch" onclick="historyList()">${icon('shield')}<div class="grow"><b>守望</b><small id="watch"></small></div><b id="needs"></b></button><input aria-label="搜索员工" placeholder="搜索员工…" value="${esc(query)}" oninput="query=this.value;paint()"><select aria-label="筛选房间" onchange="group=+this.value;paint()"><option value="-1">所有房间</option>${opts(rooms, group)}</select><div id="filters"></div></div><div class="scroll list"></div></aside><div class="floor"><div class="world"></div><div class="zoom">${btn('+', 'scaleBy(1.18)', '', 'aria-label="放大"')}${btn('−', 'scaleBy(1/1.18)', '', 'aria-label="缩小"')}${btn('⤢', 'scaleBy(0)', '', 'aria-label="适应窗口"')}</div><div id="hint"></div></div></div>`;
   paint();
   dragBoard();
 }
@@ -2293,7 +2349,7 @@ function model(i = 0) {
   modelPage = i;
   overlay.replaceChildren();
   rail();
-  main.innerHTML = `<header class="modelHead"><div class="row between wrap"><h1>企业业务模型</h1><div class="row">${tag('本地模拟')}${btn('返回员工看板', 'board()', 'line')}</div></div>${tabs(modelTabs, i, 'model')}</header><div class="modelBody scroll"><div id="business" class="stack"></div></div>`;
+  main.innerHTML = `<header class="modelHead"><div class="row between wrap"><h1>企业业务模型</h1><div class="row">${tag('本地模拟')}${btn('返回设置', 'settings()', 'line')}</div></div>${tabs(modelTabs, i, 'model')}</header><div class="modelBody scroll"><div id="business" class="stack"></div></div>`;
   $('.modelHead .active').scrollIntoView({ block: 'nearest', inline: 'nearest' });
   [renderMap, renderTables, renderRules, renderRules, renderAccess, renderTests][i]();
 }
