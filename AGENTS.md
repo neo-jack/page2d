@@ -40,7 +40,7 @@
 
 - 公网2D入口为根路径 `/`，由入口Nginx内部转发本服务 `/2D/`；生产资源继续以 `/2D/` 构建和服务，避免与3D资源冲突。旧 `/2D/` 页面在入口跳转根路径；本容器 `/2D/` 健康探测保持。src/config/nav.ts中的3D卡片链接必须为HTTPS `/3D/`，站内hash页面经旧前缀跳转后保留fragment。
 
-### AI 员工工作流图谱
+### 工作流图谱
 
 - `/workflow` 兼容旧书签 `#/workflows`，默认先展示 XMind 原始导图，后附九页流程说明。仅 `public/workflows-demo.pdf` 可公开；首页、`dist/` 和镜像内禁止包含全量文档、源导图、密码或密码文件。切勿用前端遮罩代替文件脱敏。
 - `vite.config.ts` 的开发及预览接口仅允许本机回环请求，读取用户主目录下 `.page2d-workflows/vault/` 中的 `users`、`workflows.pdf` 和 `ad-workbench.html`。生产部署配置见 `.github/deploy/AGENTS.md`；独立根路径镜像同样需要将私有目录只读挂载至 `/run/workflows`。只上传静态站点无法解锁。
