@@ -119,6 +119,7 @@ case "$DEPLOY_COMPONENT" in
         ;;
     2d)
         docker create --name "$name" --restart=unless-stopped \
+            -v /opt/100my-page/workflows:/run/workflows:ro \
             --network "$APP_NETWORK" --network-alias page-2d \
             --memory 64m --memory-swap 64m --cpus 0.25 --pids-limit 64 \
             --log-driver json-file --log-opt max-size=5m --log-opt max-file=2 "$DEPLOY_IMAGE"

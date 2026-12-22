@@ -52,5 +52,5 @@ export default {
   navTitle: {
     text: "作品集",
   },
-  project: { open: "进入项目", demo: "演示", openDemo: "打开演示" },
+  project: { open: "进入项目", demo: "脱敏演示", openDemo: "打开演示" },
 };

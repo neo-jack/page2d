@@ -19,3 +19,7 @@
 - NavGrid 的主链接通过伪元素覆盖整卡；GitHub 等图标、底部子入口是独立同级链接并保持更高层级。不要嵌套链接或绑定重复跳转，鼠标与键盘均应只打开目标页面。
 
 - 外链使用原生 `a` 标签直接打开，不以 Google 探测或 VPN 判断拦截访问；不恢复 NetCheck 和 useNetworkCheck。项目状态绿点检测独立保留，不影响跳转。
+
+- `main.ts` 通过 `/workflow`（兼容旧 `#/workflows`）异步加载 `pages/workflows/WorkflowViewer.vue`。PDF 阅读器、目录、缩放与服务端解锁约定见该目录 AGENTS.md。
+
+- `pages/ad-workbench/` 是广告独立入口的演示与全量切换外壳，不随主页 `main.ts` 挂载；私有资源边界与回归规则见子目录。

@@ -52,5 +52,5 @@ export default {
   navTitle: {
     text: "Portfolio",
   },
-  project: { open: "Open", demo: "Demo", openDemo: "Open demo" },
+  project: { open: "Open", demo: "Redacted demo", openDemo: "Open demo" },
 };

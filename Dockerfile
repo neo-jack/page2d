@@ -17,7 +17,7 @@ COPY .env.example ./.env
 # 复制源代码（排除 node_modules）
 COPY src ./src
 COPY public ./public
-COPY index.html ./
+COPY index.html ad-workbench.html ./
 COPY vite.config.ts ./
 COPY tsconfig.json ./
 COPY tsconfig.app.json ./
