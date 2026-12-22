@@ -1,5 +1,4 @@
-// 环境判断
-const isDev = import.meta.env.DEV;
+const siteOrigin = "https://www.lanbinquan.top/";
 const skillsSourceUrl = "https://github.com/neo-jack/all-project/tree/master/.codex/skills";
 const skillUrl = (name: string) => `${skillsSourceUrl}/${name}`;
 
@@ -20,7 +19,6 @@ export interface NavSubPage {
   path: string;
   name: string;
   nameEn: string;
-  localUrl: string;
   prodUrl: string;
 }
 
@@ -30,7 +28,6 @@ export interface NavItem {
   name: string;
   nameEn: string;
   icons: NavIcon[];
-  localUrl: string;
   prodUrl: string;
   color: string;
   description: string;
@@ -40,7 +37,7 @@ export interface NavItem {
   highlights: string[];
   highlightsEn: string[];
   category: NavCategory;
-  kind?: "skill";
+  kind?: "skill" | "demo";
   subPages?: NavSubPage[];
 }
 
@@ -61,8 +58,6 @@ export const navItems: NavItem[] = [
         title: "Figma",
       },
     ],
-    localUrl:
-      "https://www.lanbinquan.top/React/",
     prodUrl:
       "https://www.lanbinquan.top/React/",
     color: "#4a9eff",
@@ -82,6 +77,22 @@ export const navItems: NavItem[] = [
     category: "研究",
   },
   {
+    id: 13,
+    name: "AI 广告工作台",
+    nameEn: "AI Ad Workbench",
+    kind: "demo",
+    icons: [],
+    prodUrl: `${import.meta.env.BASE_URL}ad-workbench.html`,
+    color: "#51cfbe",
+    description: "切换三个演示店铺，查看销售、库存与广告表现，挑选商品并预览不同广告位的竞价调整。",
+    descriptionEn: "Compare sales, inventory and ad performance across three demo stores. Select products and preview bid changes by placement.",
+    techStack: ["HTML", "JavaScript"],
+    techStackEn: ["HTML", "JavaScript"],
+    highlights: ["经营概览", "广告搭建", "竞价预览"],
+    highlightsEn: ["Store metrics", "Campaign setup", "Bid preview"],
+    category: "AI",
+  },
+  {
     id: 11,
     name: "AI 竞品分析工作台",
     nameEn: "AI Competitive Analysis Workbench",
@@ -92,12 +103,10 @@ export const navItems: NavItem[] = [
         title: "GitHub",
       },
     ],
-    localUrl: "http://localhost:3412/",
     prodUrl: "/Ai/",
     subPages: [
-      { path: "/admin/", name: "后台", nameEn: "Admin", localUrl: "http://localhost:18112/admin/", prodUrl: "/Ai/admin/" },
-      { path: "/monitor/", name: "队列监控", nameEn: "Queues", localUrl: "http://localhost:15555/", prodUrl: "/Ai/monitor/" },
-      { path: "/observability/", name: "模型监控", nameEn: "Models", localUrl: "http://localhost:18112/observability/", prodUrl: "/Ai/observability/" },
+      { path: "/admin/", name: "后台", nameEn: "Admin", prodUrl: "/Ai/admin/" },
+      { path: "/observability/", name: "模型监控", nameEn: "Models", prodUrl: "/Ai/observability/" },
     ],
     color: "#c9794a",
     description: "面向 AI 竞品研究的调研工作台，支持范围确认、资料采集、协作编排与结构化报告",
@@ -119,7 +128,6 @@ export const navItems: NavItem[] = [
         title: "GitHub",
       },
     ],
-    localUrl: "http://127.0.0.1:5177/",
     prodUrl: "/AItool/",
     color: "#22c55e",
     description: "选择网页 DOM 元素，一键定位源码、转为 Figma 元素，复制网页信息",
@@ -141,8 +149,7 @@ export const navItems: NavItem[] = [
         title: "GitHub",
       },
     ],
-    localUrl: `${import.meta.env.BASE_URL}#/design-workflow`,
-    prodUrl: `${import.meta.env.BASE_URL}#/design-workflow`,
+    prodUrl: "/#/design-workflow",
     color: "#06b6d4",
     description: "对照设计稿与运行页面，用组件截图、叠图和热力图定位差异，经定量测量、修复与复核逐步还原 UI",
     descriptionEn: "Compare designs with live pages using component screenshots, overlays and heatmaps, then measure, fix and verify UI differences",
@@ -165,7 +172,6 @@ export const navItems: NavItem[] = [
         title: "GitHub",
       },
     ],
-    localUrl: "http://localhost:5173",
     prodUrl: "https://github.com/neo-jack",
     color: "#8b949e",
     description: "从零实现 Vue 核心源码，包含响应式、依赖收集、渲染更新与组件机制",
@@ -188,10 +194,9 @@ export const navItems: NavItem[] = [
         title: "GitHub",
       },
     ],
-    localUrl: "https://www.lanbinquan.top/3D/",
     prodUrl: "https://www.lanbinquan.top/3D/",
     subPages: [
-      { path: "/3D/monitor/", name: "前端监控", nameEn: "Frontend Monitor", localUrl: "https://www.lanbinquan.top/3D/monitor/", prodUrl: "/3D/monitor/" },
+      { path: "/3D/monitor/", name: "前端监控", nameEn: "Frontend Monitor", prodUrl: "/3D/monitor/" },
     ],
     color: "#8b5cf6",
     description: "融合 AI 向导与复杂交互的 3D 体验，通过对话触发砸窗互动，结合纸艺入口、开门转场与空中飞行探索三维场景",
@@ -204,7 +209,8 @@ export const navItems: NavItem[] = [
   },
 ];
 
-// 获取导航链接
-export const getNavUrl = (item: Pick<NavItem, "localUrl" | "prodUrl">): string => {
-  return isDev ? item.localUrl : item.prodUrl;
+// 单文件演示与主页一起构建，其余项目在开发预览中也使用线上入口。
+export const getNavUrl = (item: NavItem | NavSubPage): string => {
+  if ("kind" in item && item.kind === "demo") return item.prodUrl;
+  return new URL(item.prodUrl, siteOrigin).href;
 };

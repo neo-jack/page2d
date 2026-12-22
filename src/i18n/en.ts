@@ -52,11 +52,5 @@ export default {
   navTitle: {
     text: "Portfolio",
   },
-  // 导航分类
-  navCategory: {
-    AI: "AI",
-    提效: "Productivity",
-    研究: "Research",
-    其他: "Other",
-  },
+  project: { open: "Open", demo: "Demo", openDemo: "Open demo" },
 };

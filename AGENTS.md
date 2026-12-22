@@ -11,19 +11,19 @@
 - `README.md` — GitHub 项目入口，沿用 miniReact 的简洁结构：项目简介、在线体验、快速开始、构建与验证；标题使用 GitHub 仓库名，只保留必要接入配置，不混入本机目录编号、迁移记录或提交历史说明。
 
 - `package.json` — 项目脚本和依赖入口；`build` 会先运行 `vue-tsc -b` 再执行 Vite 构建。
-- `index.html` — Vue 挂载壳、浏览器标题及 favicon / Apple 主屏幕图标引用入口；图标资源细则见 `public/AGENTS.md`。
+- `index.html` — Vue 挂载壳、浏览器标题及 favicon / Apple 主屏幕图标引用入口。
 - `pnpm-lock.yaml` — 当前依赖锁文件；调整依赖时保持锁文件同步。
 - `vite.config.ts` — Vite 与 Vue 插件配置；变更构建行为时同步检查 TypeScript 配置。
 - `tsconfig.json` / `tsconfig.app.json` / `tsconfig.node.json` — TypeScript 工程引用与严格检查配置。
 - `Dockerfile` / `nginx.conf` / `.dockerignore` — 生产镜像、静态站点服务和构建上下文边界。
 - `.github/workflows/2dpage-cicd.yml` — 本项目独立构建、GHCR 镜像发布和 SSH 部署，仅更新内网 `100my-page-2d` 容器。
 - `src/` — 前端源码主目录，子目录有更具体的 AGENTS.md。
-- `public/` — 原样发布的头像、favicon 和导航图标资源。
+- `public/` — 原样发布头像、图标与 `ad-workbench.html` 静态演示；不要在公开资源中放维护文档、原工程、日志或未获准公开的数据。演示单文件由上游生成，整体替换并核对构建后哈希，不手改混淆载荷。
 
 ### Implementation notes
 
 - 面向用户的展示文案优先进入 `src/i18n/`，导航、菜单、个人信息等数据优先进入 `src/config/`。
-- `src/config/nav.ts` 的 `AI` 分类首项收录 `109my-aiproject`；其开发入口为 `http://localhost:3412/`，生产入口为站点同源 `/Ai/`，两者不要混用。
+- 首页按原分类顺序合并成单一列表。首项 AI 广告工作台以 `BASE_URL` 链接独立 HTML（线上 `/2D/ad-workbench.html`）；其他项目和子入口在本地也使用生产网址。
 - 浏览器标题在 `index.html` 中维护，使用 `LBQ©2D©2025`；2025 是固定展示年份，不随当前日期自动变化。标签页图标采用透明底蓝青双色交叠圆环，在本项目 `public/` 中独立维护；Apple 主屏幕图标保留透明底蓝色 L。
 - 主题、语言等跨组件状态放在 `src/store/`；单组件临时状态留在组件内部。
 - 刷新首屏背景由 `index.html` 内联样式和主题读取脚本提供，`main.ts` 在挂载前恢复偏好；主题默认值、日夜渐变和设计介绍页背景需与组件保持一致，避免白屏或主题闪切。

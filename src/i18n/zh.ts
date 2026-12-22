@@ -52,11 +52,5 @@ export default {
   navTitle: {
     text: "作品集",
   },
-  // 导航分类
-  navCategory: {
-    AI: "AI",
-    提效: "提效",
-    研究: "研究",
-    其他: "其他",
-  },
+  project: { open: "进入项目", demo: "演示", openDemo: "打开演示" },
 };
