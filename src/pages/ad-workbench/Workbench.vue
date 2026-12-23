@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref } from 'vue'
+import { cleanStoreLabels } from './storeLabels'
 
 const base = import.meta.env.BASE_URL
 const demo = ref<HTMLIFrameElement>()
@@ -71,6 +72,7 @@ function bindStore(outer?: HTMLIFrameElement) {
     if (!doc || !child || !doc.querySelector('.app-top')) return
     if (!doc.documentElement.dataset.adLinksBound) {
       doc.documentElement.dataset.adLinksBound = '1'
+      cleanStoreLabels(doc)
       doc.addEventListener('click', followStoreLink)
       // The source renderer has deliberate scroll-preserving rerenders. A real route change
       // must still start at the top of the newly selected product/workbench page.
@@ -169,10 +171,20 @@ onBeforeUnmount(() => {
 <template>
   <main>
     <header>
-      <a href="/"><span aria-hidden="true">←</span> 返回主页</a>
+      <a href="/">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 12H4m7-7-7 7 7 7" />
+        </svg>
+        返回作品集
+      </a>
       <span class="divider"></span>
       <strong>AI 广告工作台</strong>
-      <span class="badge" :class="{ active: fullUrl }">{{ fullUrl ? '全量版' : '演示版' }}</span>
+      <span v-if="fullUrl" class="badge active">全量版</span>
+      <div v-else class="demo-info">
+        <span class="badge">演示版</span>
+        <span>本页面采用脱敏数据，展示部分功能，修改了部分业务逻辑及界面样式。</span>
+      </div>
       <button class="primary" @click="fullUrl ? lock() : open()">
         <svg
           width="15"
@@ -254,27 +266,38 @@ header {
   padding: 9px 20px;
   border-bottom: 1px solid #e4e6e9;
   gap: 12px;
+  white-space: nowrap;
 }
 a {
-  font-size: 13px;
-  color: #525964;
+  border-color: #cbd1da;
+  color: #202b3c;
+  background: #f7f8fa;
   text-decoration: none;
 }
 a:hover {
-  color: #111;
-}
-a span {
-  font-size: 17px;
+  background: #edf0f4;
+  border-color: #98a2b0;
 }
 .divider {
   height: 16px;
   width: 1px;
   background: #ddd;
 }
+.demo-info {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #28364a;
+  white-space: normal;
+}
 .badge {
+  white-space: nowrap;
   font-size: 12px;
+  font-weight: 600;
   border-radius: 6px;
-  color: #535c67;
+  color: #28364a;
   background: #f0f2f5;
   padding: 2px 8px;
 }
@@ -290,10 +313,16 @@ iframe {
   display: block;
 }
 button {
-  border: 1px solid #e2e3e6;
-  border-radius: 9px;
+  border-color: #e2e3e6;
   background: white;
   color: inherit;
+}
+button,
+a {
+  box-sizing: border-box;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 9px;
   cursor: pointer;
   font: inherit;
   font-size: 13px;
@@ -363,17 +392,42 @@ input {
 footer {
   justify-content: flex-end;
 }
+@media (max-width: 940px) {
+  header {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .demo-info {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
 @media (max-width: 520px) {
   header {
     padding: 7px 10px;
     gap: 7px;
   }
-  header strong,
-  .divider {
+  header strong {
+    font-size: 13px;
+  }
+  header button,
+  a {
+    padding: 6px 8px;
+    gap: 4px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  header {
+    padding-inline: 8px;
+    gap: 6px;
+  }
+  header button svg {
     display: none;
   }
-  header button {
-    padding: 6px 10px;
+  .demo-info {
+    font-size: 12px;
+    gap: 6px;
   }
 }
 </style>

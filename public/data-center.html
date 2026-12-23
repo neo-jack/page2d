@@ -1185,24 +1185,55 @@ blockquote {
   padding: 0 26px;
 }
 .birow {
-  justify-content: space-between;
-  padding-top: 17px;
-  padding-bottom: 7px;
-  gap: 12px;
+  flex-wrap: wrap;
+  padding-block: 11px 5px;
+  gap: 7px 12px;
 }
-.birow h1 {
-  display: flex;
+.portfolio-link {
+  display: inline-flex;
   align-items: center;
-  gap: 9px;
-  font-size: 19px;
+  gap: 7px;
+  padding: 7px 14px;
+  border: 1px solid #cbd1da;
+  border-radius: 9px;
+  background: #f7f8fa;
+  color: #202b3c;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
   white-space: nowrap;
 }
-.birow h1 svg {
-  color: #ba5126;
-  width: 22px;
-  height: 22px;
+.portfolio-link:hover {
+  background: var(--soft);
+  border-color: #98a2b0;
+}
+.portfolio-link svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+}
+.birow h1 {
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+  line-height: 18px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.demo-version {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #fbeee6;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+.demo-notice {
+  color: #35404c;
+  font-size: 13px;
+  font-weight: 500;
 }
 .scope {
+  margin-left: auto;
   font-size: 13px;
   color: var(--muted);
   display: flex;
@@ -1354,6 +1385,16 @@ blockquote {
 .data .analysis .card {
   min-width: 0;
 }
+@media (max-width: 1040px) {
+  .scope {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 350px) {
+  .scope .tag {
+    display: none;
+  }
+}
 @media (max-width: 760px) {
   .bimenu,
   .birow,
@@ -1372,18 +1413,23 @@ blockquote {
     gap: 12px;
   }
   .birow {
-    align-items: flex-start;
-    gap: 5px;
-    flex-direction: column;
-    padding-top: 12px;
-    padding-bottom: 2px;
+    gap: 5px 8px;
+    padding-block: 9px 2px;
+  }
+  .portfolio-link {
+    padding: 6px 9px;
   }
   .birow h1 {
-    font-size: 17px;
+    padding-left: 8px;
+    font-size: 14px;
+  }
+  .demo-notice {
+    flex-basis: 100%;
   }
   .scope {
+    flex-wrap: wrap;
     font-size: 11px;
-    gap: 6px;
+    gap: 3px 5px;
   }
   .scope .tag {
     font-size: 10px;
@@ -2417,7 +2463,14 @@ function data(i = 6, word = '', bad = false, stars = 0, keepScope = false) {
     ['库存仓储', 9],
     ['售后分析', 10],
   ];
-  main.innerHTML = `<header class="bihead"><div class="birow"><h1>${icon('data')} BI 数据面板</h1><div class="scope">Amazon 美国站 <span>·</span> 条纹充电床头柜 <span>·</span> 2026 年 2 月 ${tag('模拟数据')}</div></div><nav class="bimenu" aria-label="BI 面板导航">${menu.map(([n, j]) => btn(n, `data(${j})`, (i === 3 ? 2 : i === 5 ? 1 : i) === j ? 'active' : '', `aria-pressed="${(i === 3 ? 2 : i === 5 ? 1 : i) === j}"`)).join('')}</nav>${i === 2 || i === 3 ? `<div class="subbar">${tabs(['评论明细', '差评归因'], i - 2, 'reviewTab')}<select aria-label="评论产品" onchange="reviewScope(+this.value)"><option value="-1">全部产品</option><option value="${OWN_SCOPE}" ${reviewSku===OWN_SCOPE?'selected':''}>自有产品</option>${brandOptions(reviewSku)}<optgroup label="按产品">${opts(catalog.samples.map(modelName), reviewSku)}</optgroup></select></div>` : ''}</header><section class="data"></section>`;
+  main.innerHTML = `<header class="bihead"><div class="birow">
+    <a class="portfolio-link" href="${location.protocol === 'file:' ? 'https://www.lanbinquan.top/' : '/'}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回作品集
+    </a>
+    <h1>BI 数据面板</h1>
+    <span class="demo-version">演示版</span>
+    <span class="demo-notice">本页面采用脱敏数据，展示部分功能，修改了部分业务逻辑及界面样式。</span>
+    <div class="scope">Amazon 美国站 <span>·</span> 条纹充电床头柜 <span>·</span> 2026 年 2 月 ${tag('模拟数据')}</div></div><nav class="bimenu" aria-label="BI 面板导航">${menu.map(([n, j]) => btn(n, `data(${j})`, (i === 3 ? 2 : i === 5 ? 1 : i) === j ? 'active' : '', `aria-pressed="${(i === 3 ? 2 : i === 5 ? 1 : i) === j}"`)).join('')}</nav>${i === 2 || i === 3 ? `<div class="subbar">${tabs(['评论明细', '差评归因'], i - 2, 'reviewTab')}<select aria-label="评论产品" onchange="reviewScope(+this.value)"><option value="-1">全部产品</option><option value="${OWN_SCOPE}" ${reviewSku===OWN_SCOPE?'selected':''}>自有产品</option>${brandOptions(reviewSku)}<optgroup label="按产品">${opts(catalog.samples.map(modelName), reviewSku)}</optgroup></select></div>` : ''}</header><section class="data"></section>`;
   $('.bimenu .active').scrollIntoView({ inline: 'nearest', block: 'nearest' });
   const d = $('.data');
   document.title = 'BI 数据面板 · ' + (i===5?'竞品跟踪库':i===1?'自有产品库':i===3?'差评归因':$('.bimenu .active').textContent);

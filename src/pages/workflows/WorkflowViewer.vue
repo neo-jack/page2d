@@ -152,11 +152,22 @@ onBeforeUnmount(() => {
       <button class="menu" :aria-label="text('目录', 'Contents')" @click="drawer = !drawer">
         <svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18" /></svg>
       </button>
-      <a class="home" href="/" :title="text('返回主页', 'Home')"
-        ><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg
-      ></a>
+      <a class="home" href="/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+        {{ text('返回作品集', 'Back to portfolio') }}
+      </a>
       <h1>{{ text('工作流图谱', 'Workflow Atlas') }}</h1>
-      <span class="version">{{ full ? text('全量版', 'Full') : text('演示版', 'Preview') }}</span>
+      <div class="demo-info">
+        <span class="version">{{ full ? text('全量版', 'Full') : text('演示版', 'Preview') }}</span>
+        <span v-if="!full" class="demo-notice">
+          {{
+            text(
+              '本页面采用脱敏数据，展示部分功能，修改了部分业务逻辑及界面样式。',
+              'This page uses anonymized data to demonstrate selected features. Some business rules and interface styles have been modified.',
+            )
+          }}
+        </span>
+      </div>
       <div class="actions">
         <button class="primary" :disabled="!pdf" @click="full ? lock() : dialog?.showModal()">
           <svg viewBox="0 0 24 24">
@@ -201,8 +212,7 @@ onBeforeUnmount(() => {
           </section>
         </nav>
         <footer>
-          {{ text('拖动浏览 · 双击缩放 · ← → 翻页', 'Drag to pan · Double-click to zoom')
-          }}<a href="/">{{ text('返回主页', 'Home') }}</a>
+          {{ text('拖动浏览 · 双击缩放 · ← → 翻页', 'Drag to pan · Double-click to zoom') }}
         </footer>
       </aside>
       <PdfPage v-if="pdf" :pdf="pdf" :page="page" :zh="zh" @change="go" />
